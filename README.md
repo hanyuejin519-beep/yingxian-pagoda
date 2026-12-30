@@ -1,8 +1,10 @@
-# 千年回响 · 应县木塔
+# 千年回响 · 应县木塔旅游形象的投射与感知
 
-从木塔的形制和保护记录出发，对照媒体报道与游客评论，看看一座木塔在人们心中留下了怎样的印象。
+[打开作品](https://hanyuejin519-beep.github.io/yingxian-pagoda/) · [一木成塔](https://hanyuejin519-beep.github.io/yingxian-pagoda/#assembly) · [双层知识图谱](https://hanyuejin519-beep.github.io/yingxian-pagoda/#graph)
 
-五章依次为「塔之形」「塔之危」「塔之声」「塔之感」「塔之问」。第一章可以旋转、分层观察木塔，也可以进入完整的三维展厅。
+报道里的木塔，和游客记住的一样吗？10,927 条携程点评组成了开场的木塔。从一条写到“明五暗四”的点评进入三维模型，看斗栱与榫卯怎样被写成来应县的理由，再对照 2024—2026 年的 63 篇专题与 9,363 条同期去重点评。
+
+「知识图谱」展示五个专题，并可通过原文索引查阅 802 条关系证据。点评取自分年抽读和专题增补的 325 条，详情见站内研究方法。
 
 ## 发布与更新
 
@@ -10,11 +12,10 @@ GitHub Pages 从 `main` 分支的 `/docs` 目录发布。修改后将更新提�
 
 | 路径 | 用途 |
 | --- | --- |
-| `docs/index.html` | 封面、五章正文、图表、样式及交互逻辑 |
-| `docs/records.html` | 保护档案 |
+| `docs/index.html` | 众声成塔、塔之形、塔之声、投射与感知、知识图谱和游览启示 |
 | `docs/museum/art/` 和 `docs/museum/form/` | 插画、摄影及结构分层图 |
-| `docs/museum/live/` | 第一章内嵌的 WebGL 模型与控制脚本 |
-| `docs/museum/interior.html` 和 `docs/museum/scene/` | 完整三维展厅、模型分片和实景对照图 |
+| `docs/museum/live/` | 塔之形内嵌的 WebGL 模型与控制脚本 |
+| `docs/museum/interior.html` 和 `docs/museum/scene/` | 一木成塔、完整三维展厅、模型分片和实景对照图 |
 
 ## 本地预览
 

@@ -1493,6 +1493,7 @@ function finishFrame(){
 
 </script>
 <script>(()=>{
+  if(location.hash==='#assembly')return
   const mode=location.hash.slice(1)
   const views={bracket:[2,1],board:[1,0],tile:[2,3],column:[3,1],cut:[8,0]}
   function setup(){
@@ -1513,5 +1514,53 @@ function finishFrame(){
     else pose.b=Math.max(-.86,Math.min(1.56,pose.b+(e.key==='ArrowUp'?.06:-.06)))
     requestPaint()
   })
+})()
+</script><script>// #assembly embeds only the original workshop's WebGL stage. The public
+// #build route keeps the gallery, model controls and keyboard navigation.
+;(()=>{
+ if(location.hash!=='#assembly'||parent===window)return
+ const send=(event,value)=>parent.postMessage({channel:'as-view',event,value},'*')
+ const style=document.createElement('style')
+ style.textContent=`
+  :root,body,body main,body main #stage{width:100%!important;height:100%!important;overflow:hidden;display:block!important;padding:0!important;margin:0!important;min-height:0!important;background:transparent!important}
+  body>:not(main),body main>:not(#stage),#stage>:not(#view){display:none!important}
+  #stage #view{inset:0!important;width:100%!important;height:100%!important;touch-action:pan-y!important}
+ `
+ document.head.append(style)
+ const prepare=()=>{
+   if($('loading').textContent.includes('失败')){send('failed');return}
+   if(!ready){send('loading',$('loading').textContent);setTimeout(prepare,280);return}
+   // Use the same eight construction milestones, animation clock, transforms
+   // and camera path as the full model. Keep vertical scroll with the reader.
+   renderer.setPixelRatio(Math.min(1.35,devicePixelRatio||1))
+   document.querySelector('#journey [data-mode=build]').click()
+   can.onwheel=null
+   can.tabIndex=-1
+   can.setAttribute('aria-label','三维构造演示，横向拖动旋转木塔')
+   can.addEventListener('webglcontextlost',()=>send('failed'))
+   const seek=$('seek')
+   let previous=-1, running=false
+   function sync(){
+     const now=Number(seek.value),active=workshop.playing
+     if(now!==previous||running!==active){
+       previous=now;running=active
+       send('time',{now,active})
+     }
+   }
+   new MutationObserver(sync).observe(seek,{attributes:true,attributeFilter:['aria-valuetext']})
+   addEventListener('message',e=>{
+     if(e.source!==parent||e.data?.channel!=='as-control')return
+     const {time,play,reset}=e.data
+     if(Number.isFinite(time)){
+       seek.value=Math.max(0,Math.min(1000,time))
+       seek.oninput()
+     }
+     if(reset)workshop.resetView()
+     if(typeof play==='boolean'&&workshop.playing!==play)$('playScene').click()
+     sync()
+   })
+   send('ready')
+ }
+ prepare()
 })()
 </script></html>
